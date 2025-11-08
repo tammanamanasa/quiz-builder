@@ -1,0 +1,14 @@
+# Use a base image with Java
+FROM openjdk:17-jdk-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy the jar file into the container
+COPY target/*.jar app.jar
+
+# Expose backend port
+EXPOSE 5000
+
+# Run the jar file
+ENTRYPOINT ["java", "-jar", "app.jar"]
